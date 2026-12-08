@@ -56,30 +56,40 @@ Question ─▶ Prompt-Injection Guard (guardrails.py) ─▶ [Refuse: section=N
 
 ---
 
-## Quickstart (Fresh Setup)
+## How to Run (On This Machine or Any Fresh Machine)
+
+**Repository:** [https://github.com/sanika1005/hr-policy-assistant.git](https://github.com/sanika1005/hr-policy-assistant.git)
 
 ### 1. Prerequisites
 - Python **3.10+** (tested on Python 3.13.7)
+- Git (if cloning onto a fresh machine)
 
-### 2. Generate a Handbook Copy & Install Dependencies
+### 2. Clone the Repository (Skip if Already on This Machine)
+```bash
+git clone https://github.com/sanika1005/hr-policy-assistant.git
+cd hr-policy-assistant
+```
+
+### 3. Generate a Handbook Copy & Install Dependencies
 ```bash
 python data/generate.py --me your.email@example.com
 pip install -r requirements.txt
 ```
-*(Every email seed generates a deterministic handbook with different leave counts, allowances, and limits so no answers can be hardcoded.)*
+*(Every email seed deterministically generates a fresh 25-chapter `data/handbook.md` and `data/sample_qa.json` with different leave counts, allowances, and limits so no answers can be hardcoded.)*
 
-### 3. Run the Test Suite
+### 4. Run the Automated Test Suite
 ```bash
 python -m pytest -v
 ```
+All **37 pytest cases** run offline and verify direct facts, paraphrases, short/casual queries, Markdown table lookups, multi-part questions, `Appendix A` exclusion, out-of-scope traps, prompt injections, web UI endpoints, and dynamic multi-seed handbook loading.
 
-### 4. Run the Research Evaluation Benchmark
+### 5. Run the Research Evaluation Benchmark
 ```bash
 python scripts/eval_research.py --me your.email@example.com
 ```
-*(Omitting `--me` runs the benchmark against an isolated temporary handbook.)*
+*(Omitting `--me` runs the benchmark against an isolated temporary handbook. See [`RESEARCH.md`](RESEARCH.md) for the full comparison and measured numbers.)*
 
-### 5. Launch the Web UI or Call from Python
+### 6. Launch the Single-Page Web UI or Use the Python API
 ```bash
 # Start the single-page web UI at http://127.0.0.1:8000
 python app.py
@@ -87,6 +97,7 @@ python app.py
 # Or force deterministic hybrid RAG mode even if local Ollama is running:
 python app.py --no-llm
 ```
+Then open **http://127.0.0.1:8000** in your browser to ask questions interactively or click sample prompts.
 
 Or use the Python API directly:
 ```python

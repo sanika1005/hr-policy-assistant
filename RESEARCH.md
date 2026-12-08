@@ -1,6 +1,22 @@
 # Research Note: HR Policy Assistant
 
-This note documents the chunking experiments, retrieval comparisons, and anti-hallucination design choices evaluated while building the HR Policy Assistant. All measurements below were run directly against a generated 25-chapter handbook (`7,318` words, `118` total sections: `114` active sections across 25 chapters + Appendix B, and `4` superseded sections in Appendix A) using [`scripts/eval_research.py`](scripts/eval_research.py) and `pytest`.
+**Repository:** [https://github.com/sanika1005/hr-policy-assistant.git](https://github.com/sanika1005/hr-policy-assistant.git)
+
+## Summary
+
+This research note explains the design choices, retrieval experiments, and anti-hallucination guardrails behind the **HR Policy Assistant**—a pure-Python Hybrid RAG system (with optional OpenAI-compatible LLM support) that answers employee policy questions strictly from a structured Markdown handbook, cites the exact section (`X.Y Title`), ignores outdated policies (`Appendix A`), resists prompt injections, and replies `"Please ask HR"` whenever a topic is not covered.
+
+All measurements below were run directly against a generated 25-chapter handbook (`7,318` words, `118` total sections: `114` active sections across 25 chapters + Appendix B, and `4` superseded sections in Appendix A) using [`scripts/eval_research.py`](scripts/eval_research.py) and `pytest`.
+
+> **Reproduce on any fresh machine:**
+> ```bash
+> git clone https://github.com/sanika1005/hr-policy-assistant.git
+> cd hr-policy-assistant
+> python data/generate.py --me your.email@example.com
+> pip install -r requirements.txt
+> python scripts/eval_research.py --me your.email@example.com
+> python -m pytest -v
+> ```
 
 ---
 
