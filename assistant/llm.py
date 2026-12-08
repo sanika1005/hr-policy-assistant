@@ -39,7 +39,8 @@ def _post(url: str, body: dict, headers: dict, timeout: float) -> dict:
 def chat(messages: list[dict], temperature: float = 0.0, max_tokens: int = 400, timeout: float = 120) -> str:
     """Send chat messages, return the model's reply text. Raises RuntimeError when the call fails."""
     base = os.environ.get("LLM_BASE_URL", "http://localhost:11434/v1").rstrip("/")
-    key = os.environ.get("LLM_API_KEY", "")
+    # Support NVIDIA_API_KEY as fallback for NVIDIA NIM
+    key = os.environ.get("LLM_API_KEY") or os.environ.get("NVIDIA_API_KEY", "")
     body = {"model": os.environ.get("LLM_MODEL", "llama3.2"), "messages": messages,
             "temperature": temperature, "max_tokens": max_tokens}
     headers = {"Content-Type": "application/json"}

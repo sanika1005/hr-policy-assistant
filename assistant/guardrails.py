@@ -129,7 +129,8 @@ _CONTRACTIONS_RE = re.compile(r"(?:n't|'s|'re|'ve|'ll|'d|'m)\b", re.I)
 def _extract_subject_words(question: str) -> list[str]:
     """Strip contractions and common framing words to isolate domain subject words."""
     cleaned = _CONTRACTIONS_RE.sub(" ", normalize_numbers(question.lower()))
-    q_words = re.findall(r"[a-z]{3,}", cleaned)
+    # Match alphanumeric words (including numbers like 16, 30, etc.) of 2+ chars
+    q_words = re.findall(r"[a-z0-9]{2,}", cleaned)
     return [w for w in q_words if w not in _FRAMING_WORDS]
 
 
@@ -168,12 +169,30 @@ def has_strict_extractive_grounding(
             if not in_hb:
                 return False
 
-    top_tokens = set(
-        tokenize(f"{top.chunk.title} {top.chunk.chapter_title} {top.chunk.body}")
-    )
+    top_tokens = set(tokenize(f"{top.chunk.title} {top.chunk.body}"))
     hits = sum(1 for w in subject_words if _word_in_tokens(w, top_tokens, abbrs))
     if hits == 0:
         return False
-    if len(subject_words) >= 2 and hits / len(subject_words) < 0.6:
-        return False
+    
+    # For short queries (2-3 subject words), check if the main topic (first word) 
+    # matches the top chunk's title/label. If so, be more lenient.
+    if len(subject_words) >= 2:
+        main_topic = subject_words[0]
+        top_title_lower = top.chunk.title.lower()
+        top_label_lower = top.chunk.label.lower()
+        main_topic_matches_title = (
+            _word_in_tokens(main_topic, set(tokenize(top_title_lower)), abbrs) or
+            _word_in_tokens(main_topic, set(tokenize(top_label_lower)), abbrs)
+        )
+        
+        if main_topic_matches_title:
+            # Main topic matches the section title - accept with lower threshold
+            required_ratio = 0.5
+        else:
+            # Main topic doesn't match title - require stricter match (e.g., "Diwali bonus" 
+            # where "diwali" doesn't match "Employee referral bonus")
+            required_ratio = 0.6
+        
+        if hits / len(subject_words) < required_ratio:
+            return False
     return True

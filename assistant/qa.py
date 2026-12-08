@@ -100,7 +100,8 @@ def _llm_enabled() -> bool:
     global _OLLAMA_PROBE
     if os.environ.get("LLM_DISABLE") == "1":
         return False
-    if os.environ.get("LLM_BASE_URL") or os.environ.get("LLM_API_KEY"):
+    # Support NVIDIA_API_KEY as fallback for NVIDIA NIM
+    if os.environ.get("LLM_BASE_URL") or os.environ.get("LLM_API_KEY") or os.environ.get("NVIDIA_API_KEY"):
         return True
     if _OLLAMA_PROBE is not None:
         return _OLLAMA_PROBE

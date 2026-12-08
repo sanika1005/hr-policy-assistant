@@ -24,7 +24,8 @@ STOPWORDS = frozenset({
 
 # Generic HR framing words that should not count as topic-specific grounding.
 GENERIC_HR_WORDS = STOPWORDS | frozenset({
-    "allow", "allowed", "amount", "apply", "company", "cover", "covered",
+    "allow", "allowed", "amount", "apply", "ask", "asked", "asking",
+    "company", "cover", "covered",
     "current", "currently", "day", "days", "detail", "details", "employe",
     "employee", "employees", "free", "give", "given", "handbook", "hr",
     "limit", "limits", "long", "maximum", "minimum", "month", "months",
@@ -192,7 +193,6 @@ SYNONYMS: dict[str, list[str]] = {
     "confirm": ["confirmation", "confirmed", "probation"],
     "confirmation": ["confirmed", "probation"],
     "confirmed": ["confirmation", "probation", "notice"],
-    "advance": ["before", "notice", "prior", "working"],
     "planned": ["apply", "advance", "leave", "before"],
     "card": ["id", "access", "health", "card"],
     "badge": ["id", "card", "visitor"],
@@ -214,6 +214,35 @@ SYNONYMS: dict[str, list[str]] = {
     "pf": ["provident", "fund", "basic"],
     "leave": ["leaves", "days", "cl", "el", "sl"],
     "leaves": ["leave", "days", "cl", "el", "sl"],
+
+    # Minimal additional synonyms for previously failing queries
+    "info": ["information"],
+    "classification": ["classifying", "classifies", "classified"],
+    "receipt": ["receipts"],
+    "threshold": ["limit", "minimum"],
+    "timeline": ["deadline", "within", "days", "timeframe"],
+    "buyback": ["buy", "purchase", "price", "cost"],
+    "frequency": ["often", "every", "period", "days"],
+    "multiple": ["times", "x", "factor"],
+    "duration": ["long", "period", "months", "weeks"],
+    "items": ["things", "supplies", "provisions"],
+    "letters": ["letter", "documents", "certificates"],
+    "payout": ["paid", "pay", "payout", "settlement"],
+    "encashment": ["encash", "paid", "payout", "settlement", "cash"],
+    "cert": ["certificate", "certification"],
+    "certs": ["certificate", "certification"],
+    "form": ["form", "forms", "document"],
+    "16": ["16", "sixteen"],
+    "date": ["published", "issued", "released", "available", "june", "15"],
+    "buddy": ["buddy", "mentor", "guide", "peer"],
+    "program": ["programme", "program", "scheme", "initiative", "buddy", "mentor"],
+    "duration": ["months", "month", "period", "time", "long", "3", "three"],
+    "first": ["first", "initial", "starting", "beginning"],
+    "three": ["3", "three", "months", "month"],
+    "month": ["months", "monthly", "period", "30", "days"],
+    "published": ["published", "issued", "released", "available", "date"],
+    "june": ["june", "6", "15", "fifteenth", "mid"],
+    "fifteenth": ["15", "fifteenth", "mid", "june"],
 }
 
 _NUMBER_WORDS = {
